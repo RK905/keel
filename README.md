@@ -30,7 +30,7 @@ Exit 0 when the project matches the file. `plan` exits 1 when it would change so
 
 `board.yaml` in this repository is a complete example. The rules that matter:
 
-- `rules.opened`, `rules.opened_pr`, and `rules.closed` must be options of the status field. Defaults are Backlog, In progress, and Done.
+- `rules.opened`, `rules.opened_pr`, and `rules.closed` must be options of the status field. When the file leaves them out, keel uses Backlog, In progress, and Done. The example uses Todo, In Progress, and Done, which is the Status field GitHub creates with a new project, so the first apply can set them.
 - A repository's `area` is written only when that card's area is blank. `area_rules` match the title or a label, first match wins.
 - An open pull request needs `Refs #n` or `Closes #n` (also `Fixes` and `Resolves`, with or without `owner/repo`) in the title or the body. `rules.exempt_authors` skips bots such as dependabot. This check does not block the card; it prints a `!` line.
 - `project.number` can be left out the first time. `apply` creates the project and prints the number to add. After that, the number is the identity, not the title.

@@ -35,7 +35,8 @@ def write(tmp_path: Path, text: str) -> Path:
 def test_shipped_board_is_valid() -> None:
     board = load_board(ROOT / "board.yaml")
     assert board.project.owner == "RK905"
-    assert board.rules.opened == "Backlog"
+    assert board.rules.opened == "Todo"
+    assert board.rules.opened_pr == "In Progress"
     assert board.rules.require_linked_issue is True
 
 

@@ -10,14 +10,14 @@ fields:
   - name: Status
     type: single_select
     options:
-      - {name: Backlog, color: GRAY, description: "Known, not started"}
-      - {name: In progress, color: YELLOW, description: "Being worked"}
+      - {name: Todo, color: GRAY, description: "Known, not started"}
+      - {name: "In Progress", color: YELLOW, description: "Being worked"}
       - {name: Done, color: GREEN, description: "Closed"}
 views:
   - {name: Board, layout: board}
 rules:
   status_field: Status
-  opened: Backlog
-  opened_pr: In progress
+  opened: Todo
+  opened_pr: "In Progress"
   closed: Done
   require_linked_issue: true
