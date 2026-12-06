@@ -1,0 +1,68 @@
+name: Keel
+description: Apply a board.yaml to a GitHub Project.
+author: Rayen Kamta
+branding:
+  icon: check-square
+  color: blue
+inputs:
+  mode:
+    description: validate, plan, apply, or sync
+    required: true
+  token:
+    description: A token that can edit the project. The default GITHUB_TOKEN cannot.
+    required: false
+    default: ""
+  board:
+    description: Path to board.yaml, from the job's workspace.
+    required: false
+    default: board.yaml
+  repo:
+    description: OWNER/NAME. Required when mode is sync.
+    required: false
+    default: ""
+  number:
+    description: Issue or pull request number. Required when mode is sync.
+    required: false
+    default: ""
+  max-writes:
+    description: Most mutations one run will send.
+    required: false
+    default: "100"
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Install keel
+      shell: bash
+      run: python -m pip install --disable-pip-version-check "${GITHUB_ACTION_PATH}"
+    - name: Run keel
+      shell: bash
+      env:
+        KEEL_TOKEN: ${{ inputs.token }}
+        MODE: ${{ inputs.mode }}
+        BOARD: ${{ inputs.board }}
+        REPO: ${{ inputs.repo }}
+        NUMBER: ${{ inputs.number }}
+        MAX_WRITES: ${{ inputs.max-writes }}
+      run: |
+        set -euo pipefail
+        case "$MODE" in
+          validate)
+            exec keel validate --board "$BOARD"
+            ;;
+          plan)
+            exec keel plan --board "$BOARD"
+            ;;
+          apply)
+            exec keel apply --board "$BOARD" --max-writes "$MAX_WRITES"
+            ;;
+          sync)
+            exec keel sync --board "$BOARD" --repo "$REPO" --number "$NUMBER" --max-writes "$MAX_WRITES"
+            ;;
+          *)
+            echo "mode must be validate, plan, apply, or sync" >&2
+            exit 1
+            ;;
+        esac

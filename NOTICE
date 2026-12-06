@@ -1,0 +1,12 @@
+keel
+Copyright 2026 Rayen Kamta
+
+This product is an independent implementation. The idea it keeps — a GitHub
+Project described by one YAML file, applied again safely, without rewriting an
+existing single-select field — comes from Scrum Around and Find Out (SAFO),
+Copyright 2026 ChiefGyk3D, licensed under the Apache License, Version 2.0:
+
+https://github.com/ChiefGyk3D/scrum-around-and-find-out
+
+Replacing the options of a single-select field through the API gives every
+option a new id and clears that field on every card. keel never does it.

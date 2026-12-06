@@ -1,0 +1,19 @@
+name: Board
+on:
+  issues:
+    types: [opened, reopened, closed]
+  pull_request:
+    types: [opened, reopened, ready_for_review, closed]
+permissions:
+  contents: read
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: RK905/keel@v0.1.0
+        with:
+          mode: sync
+          token: ${{ secrets.PROJECTS_TOKEN }}
+          repo: ${{ github.repository }}
+          number: ${{ github.event.issue.number || github.event.pull_request.number }}

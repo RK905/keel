@@ -1,0 +1,23 @@
+version: 1
+project:
+  owner: RK905
+  owner_type: user
+  title: keel
+repositories:
+  - owner: RK905
+    name: keel
+fields:
+  - name: Status
+    type: single_select
+    options:
+      - {name: Backlog, color: GRAY, description: "Known, not started"}
+      - {name: In progress, color: YELLOW, description: "Being worked"}
+      - {name: Done, color: GREEN, description: "Closed"}
+views:
+  - {name: Board, layout: board}
+rules:
+  status_field: Status
+  opened: Backlog
+  opened_pr: In progress
+  closed: Done
+  require_linked_issue: true
